@@ -35,3 +35,9 @@ python tools/photo_check.py /path/to/coco128
 ## Workflow verification
 
 Automated regression tests cover real-model inference on blank video, rejection of invalid input, refusal to reuse a completed run, a forced positive final partial window, clip decoding, CSV export, truth boundary checks and window evaluation. An additional local HTTP check fetched a positive clip, submitted a reviewer decision and verified queue advancement and the persisted CSV decision. Whole-shift field accuracy, cold start on a 500 MB physical machine and container execution remain unverified.
+
+## Recipient first-run check
+
+A fresh GitHub checkout installed the pinned dependencies in an isolated Python 3.12.16 environment. Linux FFmpeg 7.1.5 decoded the included eight-second illustrated demo and encoded its single alert clip at 0–4 seconds. The demo truth CSV gave one covered timestamp, zero false windows and a 0.5 review fraction. A separate 16-second 1080p H.264 fixture produced four clips in 15.41 seconds with 270,635,008 bytes of sampled peak worker-tree RSS. These fixture results check the software path. The held-out plant evaluation in the README is still required.
+
+The GitHub Actions CPU pipeline also builds the Docker image and runs the included demo with networking disabled, a 500,000,000-byte memory limit and the same memory-plus-swap limit. Consult the workflow status for the specific commit being deployed.
